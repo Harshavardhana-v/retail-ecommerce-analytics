@@ -26,7 +26,7 @@ MAX_RECORDS = 1500
 MESSAGE_DELAY = 0.7
 
 # Each Kafka event represents 1 simulated minute
-SIMULATED_MINUTES_PER_EVENT = 0.1
+SIMULATED_MINUTES_PER_EVENT = 0.2
 
 
 # ============================================================
