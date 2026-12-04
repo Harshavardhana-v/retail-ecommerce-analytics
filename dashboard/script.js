@@ -714,5 +714,5 @@ fetchDashboardData();
 
 setInterval(
     fetchDashboardData,
-    5 * 1000
+    6 * 1000
 );
