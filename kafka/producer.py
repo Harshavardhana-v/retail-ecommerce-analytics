@@ -20,10 +20,10 @@ KAFKA_SERVER = "localhost:9092"
 TOPIC = "purchase_events"
 
 # Number of records for testing
-MAX_RECORDS = 1000
+MAX_RECORDS = 8000
 
 # Real delay between Kafka messages
-MESSAGE_DELAY = 0.7
+MESSAGE_DELAY = 0.5
 
 # Each Kafka event represents 1 simulated minute
 SIMULATED_MINUTES_PER_EVENT = 0.2
