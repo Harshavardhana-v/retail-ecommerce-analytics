@@ -18,7 +18,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = PROJECT_ROOT / "data" / "hdfs_batches"
 OUTPUT_FILE = OUTPUT_DIR / "purchase_batch.csv"
 
-MAX_MESSAGES = 1000
+MAX_MESSAGES = 800
 
 
 # ============================================================
