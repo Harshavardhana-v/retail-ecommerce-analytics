@@ -955,3 +955,269 @@ footer p {
         font-size: 24px;
     }
 }
+
+/* =========================================================
+   UI POLISH — visual refinements
+========================================================= */
+
+::selection {
+    color: #07111f;
+    background: rgba(56, 189, 248, 0.75);
+}
+
+.container {
+    max-width: 1440px;
+}
+
+.top-header {
+    padding: 4px 2px 18px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+}
+
+.brand-icon {
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.12);
+}
+
+.brand h1 {
+    background: linear-gradient(110deg, #f8fafc 15%, #7dd3fc 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pipeline-card,
+.glass-card,
+.kpi-card {
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.12);
+}
+
+.pipeline-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.pipeline-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), transparent);
+}
+
+.pipeline-node {
+    min-height: 44px;
+}
+
+.pipeline-node.active {
+    box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.035);
+}
+
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-card::after {
+    content: "";
+    position: absolute;
+    inset: auto 18px 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.22), transparent);
+}
+
+.kpi-content strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.glass-card {
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(125, 211, 252, 0.18);
+}
+
+.section-header {
+    gap: 14px;
+}
+
+.section-header h2 {
+    letter-spacing: -0.35px;
+}
+
+.chart-container {
+    min-width: 0;
+}
+
+.latest-details div {
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.latest-details div:hover {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(56, 189, 248, 0.16);
+}
+
+.activity-bar {
+    border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, #7dd3fc 0%, rgba(56, 189, 248, 0.28) 100%);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.08);
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.activity-bar:hover {
+    filter: brightness(1.2);
+}
+
+.event-item:last-child {
+    border-bottom: 0;
+}
+
+.event-item:hover .event-name {
+    color: #7dd3fc;
+}
+
+.table-card {
+    margin-bottom: 8px;
+}
+
+.table-wrapper {
+    border: 1px solid rgba(148, 163, 184, 0.10);
+    border-radius: 12px;
+}
+
+thead {
+    background: rgba(148, 163, 184, 0.045);
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background: #101827;
+    white-space: nowrap;
+}
+
+td {
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.012);
+}
+
+tbody tr:hover {
+    background: rgba(56, 189, 248, 0.055);
+}
+
+.rank.top {
+    color: #fcd34d;
+}
+
+.share {
+    font-weight: 700;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.55) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.45);
+    border-radius: 20px;
+}
+
+@media (max-width: 900px) {
+    .container {
+        width: 94%;
+    }
+
+    .pipeline-card,
+    .chart-card,
+    .latest-card,
+    .activity-card,
+    .event-stream-card,
+    .table-card {
+        padding: 19px;
+    }
+
+    .chart-container {
+        height: 420px;
+    }
+}
+
+@media (max-width: 700px) {
+    .top-header {
+        padding-bottom: 15px;
+    }
+
+    .header-right {
+        flex-wrap: wrap;
+    }
+
+    .system-time,
+    .status {
+        padding: 9px 12px;
+    }
+
+    .pipeline-title {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .pipeline {
+        gap: 8px;
+    }
+
+    .pipeline-node {
+        flex: 1 1 135px;
+        justify-content: flex-start;
+    }
+
+    .kpi-card {
+        padding: 17px;
+    }
+
+    .chart-container {
+        height: 360px;
+    }
+
+    .section-header h2 {
+        font-size: 15px;
+    }
+
+    th,
+    td {
+        padding: 11px 10px;
+    }
+
+    footer {
+        line-height: 1.7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
