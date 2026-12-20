@@ -168,3 +168,23 @@ function escapeHtml(value) {
 
 fetchDashboardData();
 setInterval(fetchDashboardData, 8000);
+
+// Keep the workspace navigation in sync with the section currently in view.
+const workspaceLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
+const workspaceSections = workspaceLinks
+  .map(link => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+if ('IntersectionObserver' in window && workspaceSections.length) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    workspaceLinks.forEach(link => {
+      const active = link.getAttribute('href') === '#' + visible.target.id;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.15, 0.4] });
+  workspaceSections.forEach(section => sectionObserver.observe(section));
+}
