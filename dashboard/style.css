@@ -113,3 +113,29 @@ footer{border-top:1px solid #1b2740;margin-top:24px;padding-top:20px}
 @media(max-width:900px){.main-content{padding:0 22px 25px}.sidebar{width:220px}.main-content{margin-left:220px}}
 @media(max-width:700px){.sidebar{position:relative;width:100%;height:auto;padding:15px 16px;border-right:0;border-bottom:1px solid #1c2840}.brand{padding:0 4px 14px}.nav-label,.nav,.sidebar-bottom{display:none}.main-content{margin-left:0;padding:0 15px 22px}.topbar{height:58px}.page-heading{padding:23px 0 18px;align-items:flex-start;flex-direction:column}.heading-meta{align-self:flex-start}.pipeline-panel{padding:17px}.panel{padding:18px}.metric-card{padding:15px}.panel-heading{margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){.metric-card,.panel,.event-item{transition:none}}
+
+
+/* Theme switch control and accessible light theme palette */
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #26334d;border-radius:9px;background:#111a2c;color:#aab7d0;font:600 11px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.theme-toggle:hover{background:#202b45;border-color:#5265a3;color:#e7edff}
+.theme-toggle #themeIcon{font-size:15px;color:#a6b2ff}
+body.light-theme{color-scheme:light;--bg:#f2f5fb;--sidebar:#ffffff;--panel:#ffffff;--panel-soft:#f7f9fd;--border:#dce3ef;--text:#1d2940;--muted:#697791;--subtle:#8490a6;background:radial-gradient(ellipse at 78% -12%,rgba(100,116,255,.12),transparent 34%),#f2f5fb;color:var(--text)}
+.light-theme .sidebar{background:linear-gradient(180deg,#fff,#f8faff);border-color:#dce3ef}
+.light-theme .brand small,.light-theme .nav-label,.light-theme .sidebar-footer{color:#8490a6}
+.light-theme .nav-link{color:#65738c}.light-theme .nav-link:hover{background:#eef2fa;color:#263550}.light-theme .nav-link.active{background:#e7ecff;color:#485bd0;box-shadow:inset 3px 0 #6678e8}
+.light-theme .system-card,.light-theme .clock,.light-theme .connection-pill,.light-theme .heading-meta,.light-theme .pipeline-state,.light-theme .panel-chip,.light-theme .count-chip,.light-theme .latest-badge{background:#f5f7fc;border-color:#dce3ef;color:#66738c}
+.light-theme .topbar,.light-theme footer{border-color:#dce3ef}.light-theme .breadcrumb{color:#8490a6}.light-theme .breadcrumb strong{color:#293750}
+.light-theme .page-heading h1{background:linear-gradient(90deg,#202b45,#5969c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.light-theme .pipeline-panel,.light-theme .panel,.light-theme .metric-card{background:linear-gradient(145deg,#fff,#f9fbff);border-color:#dce3ef;box-shadow:0 10px 28px rgba(35,52,86,.06)}
+.light-theme .panel-heading h2,.light-theme .metric-value,.light-theme .brand strong{color:#1d2940}
+.light-theme .pipeline-step strong,.light-theme .latest-product h3{color:#263550}
+.light-theme .pipeline-step small,.light-theme .metric-foot,.light-theme .latest-product p{color:#7c89a0}
+.light-theme .detail-list div,.light-theme .event-item{background:#f5f7fc;border-color:#e1e7f1}
+.light-theme .detail-list span,.light-theme .event-time{color:#7c89a0}.light-theme .detail-list strong,.light-theme .event-name{color:#34425c}
+.light-theme .latest-product{background:radial-gradient(ellipse at center top,#e6ebff,transparent 75%)}
+.light-theme .product-symbol,.light-theme .metric-icon{background:#e9edff;border-color:#d6ddff;color:#5b6bd2}
+.light-theme .notice{background:#eaf7f1;border-color:#c8e8d8;color:#28795a}.light-theme .notice-symbol{background:#d5f0e3;color:#28795a}
+.light-theme .table-wrap{border-color:#dce3ef} .light-theme thead{background:#f0f4fb}.light-theme th{color:#7c89a0}.light-theme td{border-color:#e5eaf3;color:#596781}.light-theme tbody tr:hover{background:#edf2fc}.light-theme .product-name{color:#263550}.light-theme .product-id{color:#7c89a0}
+.light-theme .activity-chart{border-color:#dce3ef}.light-theme .event-panel-foot{border-color:#e5eaf3;color:#7c89a0}
+.light-theme .pipeline-panel:before,.light-theme .chart-panel:before{opacity:.65}
+@media(max-width:600px){.theme-toggle{padding:7px 9px}.theme-label{display:none}.topbar-actions{gap:7px}}
