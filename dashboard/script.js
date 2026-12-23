@@ -188,3 +188,25 @@ if ('IntersectionObserver' in window && workspaceSections.length) {
   }, { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.15, 0.4] });
   workspaceSections.forEach(section => sectionObserver.observe(section));
 }
+
+
+// Theme preference is saved locally so the dashboard remembers the user's choice.
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+function applyTheme(theme) {
+  const light = theme === 'light';
+  document.body.classList.toggle('light-theme', light);
+  if (themeIcon) themeIcon.textContent = light ? '☾' : '☼';
+  if (themeToggle) themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  if (themeToggle) themeToggle.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
+}
+let savedTheme = 'dark';
+try { savedTheme = localStorage.getItem('retail-pulse-theme') || 'dark'; } catch (_) {}
+applyTheme(savedTheme);
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+    applyTheme(nextTheme);
+    try { localStorage.setItem('retail-pulse-theme', nextTheme); } catch (_) {}
+  });
+}
