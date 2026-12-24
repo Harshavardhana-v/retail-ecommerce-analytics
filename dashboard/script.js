@@ -210,3 +210,33 @@ if (themeToggle) {
     try { localStorage.setItem('retail-pulse-theme', nextTheme); } catch (_) {}
   });
 }
+
+
+// Export the currently displayed leaderboard without requiring a backend route.
+const exportCsvButton = document.getElementById('exportCsv');
+if (exportCsvButton) {
+  exportCsvButton.addEventListener('click', () => {
+    const rows = [...document.querySelectorAll('#productTable tr')]
+      .filter(row => row.querySelectorAll('td').length === 5)
+      .map(row => [...row.querySelectorAll('td')].map(cell => cell.textContent.trim()));
+    if (!rows.length) {
+      const notification = document.getElementById('eventNotification');
+      notification.innerHTML = '<span class="notice-symbol">!</span><span>No product rankings available to export yet. Wait for the dashboard data to load.</span>';
+      return;
+    }
+    const headers = ['Rank', 'Product', 'Product ID', 'Units Sold', 'Sales Share'];
+    const csvCell = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+    const csv = [headers, ...rows].map(row => row.map(csvCell).join(',')).join('\\r\\n');
+    const blob = new Blob(['\\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'retail-pulse-product-rankings.csv';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    exportCsvButton.textContent = '✓ CSV downloaded';
+    window.setTimeout(() => { exportCsvButton.innerHTML = '↓ Export CSV'; }, 2200);
+  });
+}
