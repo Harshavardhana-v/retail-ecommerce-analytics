@@ -139,3 +139,12 @@ body.light-theme{color-scheme:light;--bg:#f2f5fb;--sidebar:#ffffff;--panel:#ffff
 .light-theme .activity-chart{border-color:#dce3ef}.light-theme .event-panel-foot{border-color:#e5eaf3;color:#7c89a0}
 .light-theme .pipeline-panel:before,.light-theme .chart-panel:before{opacity:.65}
 @media(max-width:600px){.theme-toggle{padding:7px 9px}.theme-label{display:none}.topbar-actions{gap:7px}}
+
+
+/* Product leaderboard export controls */
+.ranking-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.export-button{display:inline-flex;align-items:center;gap:7px;border:1px solid #4658a0;background:linear-gradient(135deg,#303d70,#28335d);color:#dfe5ff;border-radius:9px;padding:8px 12px;font:700 10px 'DM Sans',sans-serif;letter-spacing:.2px;cursor:pointer;box-shadow:0 5px 14px #202b4a35;transition:transform .18s,border-color .18s,filter .18s}
+.export-button:hover{transform:translateY(-1px);border-color:#7c8cff;filter:brightness(1.12)}
+.export-button:focus-visible,.theme-toggle:focus-visible{outline:2px solid #9aa7ff;outline-offset:3px}
+.light-theme .export-button{background:linear-gradient(135deg,#596bd6,#4858b8);border-color:#6678dc;color:#fff}
+@media(max-width:600px){.ranking-actions{width:100%;justify-content:space-between}.export-button{padding:7px 9px}}
