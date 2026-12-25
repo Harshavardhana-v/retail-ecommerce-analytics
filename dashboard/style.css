@@ -148,3 +148,22 @@ body.light-theme{color-scheme:light;--bg:#f2f5fb;--sidebar:#ffffff;--panel:#ffff
 .export-button:focus-visible,.theme-toggle:focus-visible{outline:2px solid #9aa7ff;outline-offset:3px}
 .light-theme .export-button{background:linear-gradient(135deg,#596bd6,#4858b8);border-color:#6678dc;color:#fff}
 @media(max-width:600px){.ranking-actions{width:100%;justify-content:space-between}.export-button{padding:7px 9px}}
+
+
+/* Search, sort and paginated product leaderboard */
+.table-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.product-search{display:flex;align-items:center;gap:9px;min-width:210px;flex:1;background:#0e1728;border:1px solid #26334b;border-radius:10px;padding:0 12px;color:#8493ad}
+.product-search:focus-within{border-color:#7485ef;box-shadow:0 0 0 3px #7485ef18}
+.product-search input{width:100%;min-width:0;padding:10px 0;background:transparent;border:0;outline:0;color:#e8edf7;font:12px 'DM Sans',sans-serif}
+.product-search input::placeholder{color:#74829b}
+.sort-control{display:flex;align-items:center;gap:8px;color:#7e8ca5;font-size:10px}
+.sort-control select{background:#111a2c;border:1px solid #26334b;border-radius:9px;padding:9px 10px;color:#b8c5dc;font:11px 'DM Sans',sans-serif;max-width:210px;outline-offset:2px}
+.table-result-count{font-size:10px;color:#8493ad;white-space:nowrap}
+.table-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:#7e8ca5;font-size:10px}
+.page-buttons{display:flex;gap:7px}
+.page-buttons button{background:#111a2c;border:1px solid #26334b;border-radius:8px;color:#b9c6dc;padding:8px 11px;font:600 10px 'DM Sans',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.page-buttons button:hover:not(:disabled){background:#202b45;border-color:#5869a8}
+.page-buttons button:disabled{opacity:.38;cursor:default}
+.light-theme .product-search,.light-theme .sort-control select,.light-theme .page-buttons button{background:#f6f8fc;border-color:#dce3ef;color:#56647d}
+.light-theme .product-search input{color:#293750}.light-theme .product-search input::placeholder{color:#8793a8}
+@media(max-width:650px){.table-toolbar{align-items:stretch}.product-search{flex-basis:100%}.sort-control{justify-content:space-between}.sort-control select{flex:1;max-width:none}.table-pagination{align-items:flex-start;flex-direction:column}}
