@@ -99,27 +99,66 @@ function updateChart(products) {
   }
 }
 
+let allProducts = [];
+let currentProductPage = 1;
+const productPageSize = 10;
+let productSearchTerm = "";
+let productSortMode = "units-desc";
+
 function updateTable(products) {
-  const table = document.getElementById("productTable");
-  table.innerHTML = "";
-  if (!products.length) {
-    table.innerHTML = '<tr><td colspan="5" class="table-empty">No product data available yet.</td></tr>';
-    return;
-  }
-  const totalUnits = products.reduce((sum, product) => sum + (Number(product.units_sold) || 0), 0);
-  products.forEach((product, index) => {
-    const row = document.createElement("tr");
-    const rank = index + 1;
-    const share = totalUnits > 0 ? ((Number(product.units_sold) || 0) / totalUnits * 100).toFixed(1) : "0.0";
-    row.innerHTML = `
-      <td class="rank ${rank <= 3 ? "top" : ""}">${String(rank).padStart(2, "0")}</td>
-      <td class="product-name">${escapeHtml(product.product_name || "Unknown product")}</td>
-      <td class="product-id">#${escapeHtml(product.product_id ?? "—")}</td>
-      <td class="units">${formatNumber(product.units_sold)}</td>
-      <td class="share">${share}%</td>`;
-    table.appendChild(row);
-  });
+  allProducts = Array.isArray(products) ? products.slice() : [];
+  currentProductPage = 1;
+  renderProductTable();
 }
+
+function renderProductTable() {
+  const table = document.getElementById("productTable");
+  const search = productSearchTerm.trim().toLowerCase();
+  let filtered = allProducts.filter(product =>
+    String(product.product_name || "Unknown product").toLowerCase().includes(search) ||
+    String(product.product_id ?? "").toLowerCase().includes(search)
+  );
+  filtered.sort((a, b) => {
+    if (productSortMode === "units-asc") return (Number(a.units_sold) || 0) - (Number(b.units_sold) || 0);
+    if (productSortMode === "name-asc") return String(a.product_name || "").localeCompare(String(b.product_name || ""));
+    if (productSortMode === "id-asc") return String(a.product_id ?? "").localeCompare(String(b.product_id ?? ""), undefined, { numeric: true });
+    return (Number(b.units_sold) || 0) - (Number(a.units_sold) || 0);
+  });
+  const totalUnits = filtered.reduce((sum, product) => sum + (Number(product.units_sold) || 0), 0);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / productPageSize));
+  currentProductPage = Math.min(Math.max(1, currentProductPage), totalPages);
+  const startIndex = (currentProductPage - 1) * productPageSize;
+  const visible = filtered.slice(startIndex, startIndex + productPageSize);
+  table.innerHTML = "";
+  if (!visible.length) {
+    table.innerHTML = '<tr><td colspan="5" class="table-empty">No matching products. Try another search.</td></tr>';
+  } else {
+    visible.forEach((product, index) => {
+      const row = document.createElement("tr");
+      const rank = startIndex + index + 1;
+      const share = totalUnits > 0 ? ((Number(product.units_sold) || 0) / totalUnits * 100).toFixed(1) : "0.0";
+      row.innerHTML = `<td class="rank ${rank <= 3 ? "top" : ""}">${String(rank).padStart(2, "0")}</td><td class="product-name">${escapeHtml(product.product_name || "Unknown product")}</td><td class="product-id">#${escapeHtml(product.product_id ?? "—")}</td><td class="units">${formatNumber(product.units_sold)}</td><td class="share">${share}%</td>`;
+      table.appendChild(row);
+    });
+  }
+  const count = document.getElementById("tableResultCount");
+  if (count) count.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+  const summary = document.getElementById("pageSummary");
+  if (summary) summary.textContent = filtered.length ? `Showing ${startIndex + 1}–${Math.min(startIndex + visible.length, filtered.length)} of ${filtered.length}` : "Showing 0 products";
+  const prev = document.getElementById("prevPage");
+  const next = document.getElementById("nextPage");
+  if (prev) prev.disabled = currentProductPage <= 1;
+  if (next) next.disabled = currentProductPage >= totalPages;
+}
+
+const productSearchInput = document.getElementById("productSearch");
+const productSortSelect = document.getElementById("productSort");
+const previousPageButton = document.getElementById("prevPage");
+const nextPageButton = document.getElementById("nextPage");
+if (productSearchInput) productSearchInput.addEventListener("input", () => { productSearchTerm = productSearchInput.value; currentProductPage = 1; renderProductTable(); });
+if (productSortSelect) productSortSelect.addEventListener("change", () => { productSortMode = productSortSelect.value; currentProductPage = 1; renderProductTable(); });
+if (previousPageButton) previousPageButton.addEventListener("click", () => { currentProductPage--; renderProductTable(); });
+if (nextPageButton) nextPageButton.addEventListener("click", () => { currentProductPage++; renderProductTable(); });
 
 function updateLatestEvent(event) {
   document.getElementById("latestProduct").textContent = event.product_name || "Unknown product";
