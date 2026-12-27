@@ -279,3 +279,41 @@ if (exportCsvButton) {
     window.setTimeout(() => { exportCsvButton.innerHTML = '↓ Export CSV'; }, 2200);
   });
 }
+
+
+// Show a compact product-mix doughnut chart alongside a readable legend.
+let mixChart = null;
+function updateMixChart(products) {
+  const canvas = document.getElementById('mixChart');
+  const legend = document.getElementById('mixLegend');
+  if (!canvas || !legend) return;
+  const top = (products || []).slice(0, 6);
+  const labels = top.map(product => product.product_name || 'Unknown product');
+  const values = top.map(product => Math.max(0, Number(product.units_sold) || 0));
+  const colors = ['#7c8cff', '#43d6a2', '#f4b860', '#b19aff', '#4bc7e8', '#f28aa8'];
+  if (!values.some(value => value > 0)) {
+    legend.innerHTML = '<div class="empty-state">No product mix data available yet.</div>';
+    if (mixChart) { mixChart.destroy(); mixChart = null; }
+    return;
+  }
+  if (mixChart) {
+    mixChart.data.labels = labels;
+    mixChart.data.datasets[0].data = values;
+    mixChart.update('none');
+  } else {
+    mixChart = new Chart(canvas.getContext('2d'), {
+      type: 'doughnut',
+      data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: '#111a2d', borderWidth: 3, hoverOffset: 7 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '66%',
+        plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0b1020', titleColor: '#eef2ff', bodyColor: '#c6d0e4', borderColor: '#34415e', borderWidth: 1, padding: 10 } }
+      }
+    });
+  }
+  const total = values.reduce((sum, value) => sum + value, 0);
+  legend.innerHTML = top.map((product, index) => {
+    const value = values[index];
+    const share = total ? (value / total * 100).toFixed(1) : '0.0';
+    return '<div class="mix-legend-item"><span class="mix-legend-swatch" style="background:' + colors[index] + '"></span><span class="mix-legend-name" title="' + escapeHtml(labels[index]) + '">' + escapeHtml(labels[index]) + '</span><span class="mix-legend-value">' + share + '%</span></div>';
+  }).join('');
+}
