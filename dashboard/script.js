@@ -317,3 +317,22 @@ function updateMixChart(products) {
     return '<div class="mix-legend-item"><span class="mix-legend-swatch" style="background:' + colors[index] + '"></span><span class="mix-legend-name" title="' + escapeHtml(labels[index]) + '">' + escapeHtml(labels[index]) + '</span><span class="mix-legend-value">' + share + '%</span></div>';
   }).join('');
 }
+
+
+// Manual refresh button shares the same API fetch as the timed refresh loop.
+const manualRefreshButton = document.getElementById('manualRefresh');
+if (manualRefreshButton) {
+  manualRefreshButton.addEventListener('click', async () => {
+    if (manualRefreshButton.disabled) return;
+    manualRefreshButton.disabled = true;
+    manualRefreshButton.classList.add('is-loading');
+    manualRefreshButton.innerHTML = '<span>↻</span> Refreshing…';
+    try {
+      await fetchDashboardData();
+    } finally {
+      manualRefreshButton.disabled = false;
+      manualRefreshButton.classList.remove('is-loading');
+      manualRefreshButton.innerHTML = '<span>↻</span> Refresh now';
+    }
+  });
+}
