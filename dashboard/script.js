@@ -13,11 +13,24 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
+function updateApiLatency(duration, failed) {
+  const wrapper = document.getElementById("apiLatency");
+  const value = document.getElementById("latencyValue");
+  if (!wrapper || !value) return;
+  const milliseconds = Math.round(duration);
+  value.textContent = failed ? "API error" : milliseconds + " ms";
+  wrapper.classList.toggle("is-error", failed);
+  wrapper.classList.toggle("is-slow", !failed && milliseconds >= 800);
+  wrapper.title = failed ? "The latest analytics API request failed." : "Last API response took " + milliseconds + " ms.";
+}
+
 async function fetchDashboardData() {
+  const requestStartedAt = performance.now();
   try {
     const response = await fetch(API_URL, { cache: "no-store" });
     if (!response.ok) throw new Error("Analytics API returned " + response.status);
     const data = await response.json();
+    updateApiLatency(performance.now() - requestStartedAt, false);
 
     document.getElementById("status").textContent = "LIVE";
     document.getElementById("window").textContent = `${data.window_minutes ?? 60} min`;
@@ -49,6 +62,7 @@ async function fetchDashboardData() {
     updateActivity(currentCount, previousEventCount);
     previousEventCount = currentCount;
   } catch (error) {
+    updateApiLatency(performance.now() - requestStartedAt, true);
     console.error("Dashboard error:", error);
     document.getElementById("status").textContent = "OFFLINE";
     document.getElementById("eventNotification").innerHTML =
