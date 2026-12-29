@@ -39,6 +39,7 @@ async function fetchDashboardData() {
     const products = data.top_products || [];
     updateChart(products);
     updateTable(products);
+    updateMixChart(products);
 
     if (data.latest_event) {
       updateLatestEvent(data.latest_event);
