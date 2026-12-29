@@ -199,3 +199,12 @@ body.light-theme{color-scheme:light;--bg:#f2f5fb;--sidebar:#ffffff;--panel:#ffff
 .light-theme .guide-grid article{background:#f6f8fc;border-color:#e1e7f1}.light-theme .guide-grid strong{color:#34425c}.light-theme .guide-grid p{color:#718099}.light-theme .guide-number{background:#e7ebff;color:#596bd2}
 @media(max-width:900px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.guide-grid{grid-template-columns:1fr}.guide-grid article{min-height:unset}}
+
+
+/* Compact API latency indicator */
+.api-latency{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #26334b;border-radius:9px;background:#111a2c;color:#9cabc4;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.latency-dot{width:7px;height:7px;border-radius:50%;background:#43d6a2;box-shadow:0 0 8px #43d6a255}
+.api-latency.is-slow .latency-dot{background:#f4b860;box-shadow:0 0 8px #f4b86055}
+.api-latency.is-error .latency-dot{background:#f28a8a;box-shadow:0 0 8px #f28a8a55}
+.light-theme .api-latency{background:#f6f8fc;border-color:#dce3ef;color:#65738c}
+@media(max-width:600px){.api-latency{padding:6px 8px;font-size:9px}}
