@@ -112,19 +112,23 @@ function updateTable(products) {
   renderProductTable();
 }
 
-function renderProductTable() {
-  const table = document.getElementById("productTable");
+function getFilteredProducts() {
   const search = productSearchTerm.trim().toLowerCase();
-  let filtered = allProducts.filter(product =>
+  const filtered = allProducts.filter(product =>
     String(product.product_name || "Unknown product").toLowerCase().includes(search) ||
     String(product.product_id ?? "").toLowerCase().includes(search)
   );
-  filtered.sort((a, b) => {
+  return filtered.sort((a, b) => {
     if (productSortMode === "units-asc") return (Number(a.units_sold) || 0) - (Number(b.units_sold) || 0);
     if (productSortMode === "name-asc") return String(a.product_name || "").localeCompare(String(b.product_name || ""));
     if (productSortMode === "id-asc") return String(a.product_id ?? "").localeCompare(String(b.product_id ?? ""), undefined, { numeric: true });
     return (Number(b.units_sold) || 0) - (Number(a.units_sold) || 0);
   });
+}
+
+function renderProductTable() {
+  const table = document.getElementById("productTable");
+  const filtered = getFilteredProducts();
   const totalUnits = filtered.reduce((sum, product) => sum + (Number(product.units_sold) || 0), 0);
   const totalPages = Math.max(1, Math.ceil(filtered.length / productPageSize));
   currentProductPage = Math.min(Math.max(1, currentProductPage), totalPages);
@@ -256,9 +260,13 @@ if (themeToggle) {
 const exportCsvButton = document.getElementById('exportCsv');
 if (exportCsvButton) {
   exportCsvButton.addEventListener('click', () => {
-    const rows = [...document.querySelectorAll('#productTable tr')]
-      .filter(row => row.querySelectorAll('td').length === 5)
-      .map(row => [...row.querySelectorAll('td')].map(cell => cell.textContent.trim()));
+    const products = getFilteredProducts();
+    const totalUnits = products.reduce((sum, product) => sum + (Number(product.units_sold) || 0), 0);
+    const rows = products.map((product, index) => {
+      const units = Number(product.units_sold) || 0;
+      const share = totalUnits ? (units / totalUnits * 100).toFixed(1) + '%' : '0.0%';
+      return [String(index + 1).padStart(2, '0'), product.product_name || 'Unknown product', product.product_id ?? '—', formatNumber(units), share];
+    });
     if (!rows.length) {
       const notification = document.getElementById('eventNotification');
       notification.innerHTML = '<span class="notice-symbol">!</span><span>No product rankings available to export yet. Wait for the dashboard data to load.</span>';
@@ -271,7 +279,7 @@ if (exportCsvButton) {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'retail-pulse-product-rankings.csv';
+    anchor.download = 'retail-pulse-filtered-product-rankings.csv';
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
