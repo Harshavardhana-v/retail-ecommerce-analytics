@@ -208,3 +208,10 @@ body.light-theme{color-scheme:light;--bg:#f2f5fb;--sidebar:#ffffff;--panel:#ffff
 .api-latency.is-error .latency-dot{background:#f28a8a;box-shadow:0 0 8px #f28a8a55}
 .light-theme .api-latency{background:#f6f8fc;border-color:#dce3ef;color:#65738c}
 @media(max-width:600px){.api-latency{padding:6px 8px;font-size:9px}}
+
+
+/* Pause/resume live polling control */
+.live-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #26334b;border-radius:9px;background:#111a2c;color:#9eacc5;font:600 11px 'DM Sans',sans-serif;cursor:pointer;transition:all .18s}
+.live-toggle-icon{font-size:13px;color:#43d6a2}.live-toggle:hover{background:#1b2740;border-color:#4b5f8e;color:#dbe5f8}.live-toggle.is-paused .live-toggle-icon{color:#f4b860}
+.light-theme .live-toggle{background:#f6f8fc;border-color:#dce3ef;color:#65738c}.light-theme .live-toggle:hover{background:#edf1ff;border-color:#cbd4f6}
+@media(max-width:700px){.heading-meta{gap:8px}.live-toggle{padding:7px 9px;font-size:10px}}
