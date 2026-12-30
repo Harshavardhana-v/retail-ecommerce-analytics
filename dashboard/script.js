@@ -378,3 +378,36 @@ if (liveToggle) {
     if (!liveUpdatesPaused) fetchDashboardData();
   });
 }
+
+
+// Save a point-in-time summary of dashboard metrics and product rankings.
+const snapshotButton = document.getElementById('saveSnapshot');
+if (snapshotButton) {
+  snapshotButton.addEventListener('click', () => {
+    const metrics = {
+      generated_at: new Date().toISOString(),
+      events_in_window: document.getElementById('events')?.textContent || '—',
+      total_events_received: document.getElementById('totalEvents')?.textContent || '—',
+      api_status: document.getElementById('status')?.textContent || 'UNKNOWN',
+      api_latency: document.getElementById('latencyValue')?.textContent || '—',
+      products: getFilteredProducts().map((product, index) => ({
+        rank: index + 1,
+        product_name: product.product_name || 'Unknown product',
+        product_id: product.product_id ?? null,
+        units_sold: Number(product.units_sold) || 0
+      }))
+    };
+    const blob = new Blob([JSON.stringify(metrics, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'retail-pulse-snapshot-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    const feedback = document.getElementById('snapshotFeedback');
+    if (feedback) feedback.textContent = 'Snapshot saved';
+    window.setTimeout(() => { if (feedback) feedback.textContent = ''; }, 2500);
+  });
+}
