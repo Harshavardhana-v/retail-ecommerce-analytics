@@ -215,3 +215,12 @@ body.light-theme{color-scheme:light;--bg:#f2f5fb;--sidebar:#ffffff;--panel:#ffff
 .live-toggle-icon{font-size:13px;color:#43d6a2}.live-toggle:hover{background:#1b2740;border-color:#4b5f8e;color:#dbe5f8}.live-toggle.is-paused .live-toggle-icon{color:#f4b860}
 .light-theme .live-toggle{background:#f6f8fc;border-color:#dce3ef;color:#65738c}.light-theme .live-toggle:hover{background:#edf1ff;border-color:#cbd4f6}
 @media(max-width:700px){.heading-meta{gap:8px}.live-toggle{padding:7px 9px;font-size:10px}}
+
+
+/* Snapshot export action */
+.snapshot-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:-12px 0 18px}
+.snapshot-button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #35476d;border-radius:9px;background:#182441;color:#c4ceff;font:600 11px 'DM Sans',sans-serif;cursor:pointer;transition:all .18s}
+.snapshot-button:hover{background:#253456;border-color:#7889ee;transform:translateY(-1px)}
+#snapshotFeedback{font-size:10px;color:#43d6a2}
+.light-theme .snapshot-button{background:#edf0ff;border-color:#d4dcff;color:#4e5fc4}
+@media(max-width:600px){.snapshot-actions{margin:0 0 12px}.snapshot-button{padding:7px 10px}}
