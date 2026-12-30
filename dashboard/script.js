@@ -2,7 +2,7 @@ const API_URL = "http://localhost:5000/api/top-products";
 let salesChart = null;
 let previousEventCount = null;
 let eventHistory = [];
-let recentEvents = [];
+let recentEvents = [];\nlet liveUpdatesPaused = false;
 
 function updateClock() {
   const now = new Date();
@@ -225,7 +225,7 @@ function escapeHtml(value) {
 }
 
 fetchDashboardData();
-setInterval(fetchDashboardData, 8000);
+setInterval(() => { if (!liveUpdatesPaused) fetchDashboardData(); }, 8000);
 
 // Keep the workspace navigation in sync with the section currently in view.
 const workspaceLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
@@ -357,5 +357,24 @@ if (manualRefreshButton) {
       manualRefreshButton.classList.remove('is-loading');
       manualRefreshButton.innerHTML = '<span>↻</span> Refresh now';
     }
+  });
+}
+
+
+// Pause background refresh to inspect a stable analytics snapshot.
+const liveToggle = document.getElementById('liveToggle');
+if (liveToggle) {
+  liveToggle.addEventListener('click', () => {
+    liveUpdatesPaused = !liveUpdatesPaused;
+    liveToggle.classList.toggle('is-paused', liveUpdatesPaused);
+    liveToggle.setAttribute('aria-pressed', String(!liveUpdatesPaused));
+    liveToggle.innerHTML = liveUpdatesPaused
+      ? '<span class="live-toggle-icon">▶</span> Resume live'
+      : '<span class="live-toggle-icon">Ⅱ</span> Pause live';
+    const notification = document.getElementById('eventNotification');
+    if (notification) notification.innerHTML = liveUpdatesPaused
+      ? '<span class="notice-symbol">Ⅱ</span><span>Live updates paused — showing the last loaded snapshot.</span>'
+      : '<span class="notice-symbol">↻</span><span>Live updates resumed — refreshing analytics every 8 seconds.</span>';
+    if (!liveUpdatesPaused) fetchDashboardData();
   });
 }
